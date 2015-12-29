@@ -21,3 +21,30 @@ When downloading the XML dump, please download the dump under the section **All 
 * `XML_FILE_PATH` - Refers to the absolute path to the _uncompressed XML file_. 
 * `WORK_DIR` - The directory under which you will be storing the temporary files. 
 * `CODE_ROOT` - Location where you have cloned `wiki-error-corpus`.
+
+_You do not have to define any of the above variables. Wherever the above variables are used in the following commands, you have to substitute the appropriate location in your commands._ 
+
+There is an English XML dump available at this location: 
+/net/cluster/TMP/loganathan/wiki_dump/en/downloaded/enwiki-20151102-pages-meta-history4.xml-p000103129p000104998
+
+`XML_FILE_PATH=/net/cluster/TMP/loganathan/wiki_dump/en/downloaded/enwiki-20151102-pages-meta-history4.xml-p000103129p000104998`
+
+
+***
+
+**_Run this command:_**
+
+`${CODE_ROOT}/run/run_stage1.sh ${XML_FILE_PATH} ${WORK_DIR}/stage1 ${CODE_ROOT}`
+
+**_Script parameters:_**
+
+1. XML dump file path
+2. Output directory
+3. Location where you have cloned `wiki-error-corpus`
+
+
+**_Output:_**
+
+Large number of small XML files are stored under the output directory `${WORK_DIR}/stage1`. Each XML file corresponds to a single Wikipedia page with all the revision history.
+
+***

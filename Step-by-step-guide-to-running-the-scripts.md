@@ -72,3 +72,9 @@ This step parses each XML file produced from Step 1. This step essentially remov
 
 *** 
 
+## Step 2a: Fix errors in the parsed data
+
+This step requires `qsub` command. You need to run this script on cluster. This step removes any HTML tags present in the data. This step is required to make sure that the XML file well formed, meaning only XML Wiki tags are present in the Wikipedia page. Any tag that is opened and not closed will result in SAX parsing error in Step 3. Any tag error, i.e., either the tag is opened but not closed and vice versa will not be processed at all in Step 3. 
+
+**This step does not fix all the tagging errors. This step makes sure that the XML files are parsed properly with SAX in the next step. If the XML file is not parsed in the next step, you may have to identify the error and fix the data in this step. **
+

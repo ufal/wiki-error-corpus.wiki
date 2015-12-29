@@ -64,10 +64,11 @@ This step requires `qsub` command. You need to run this script on cluster.
 
 1. Step 1 output directory.
 2. Location where the output of this step should be stored.
-3. Location where you have cloned `wiki-error-corpus`
+3. Location where you have cloned `wiki-error-corpus`.
 
 **_Output:_**
 
-This step parses each XML file produced from Step 1. This step essentially removes any markup present in the main text content.
+This step parses each XML file produced from Step 1. This step essentially removes any markup present in the main text content. The output of this step is stored in the location `${WORK_DIR}/stage2`.
 
 *** 
+

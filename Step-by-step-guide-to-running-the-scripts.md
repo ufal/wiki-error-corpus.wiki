@@ -48,3 +48,26 @@ There is an English XML dump available at this location:
 Large number of small XML files are stored under the output directory `${WORK_DIR}/stage1`. Each XML file corresponds to a single Wikipedia page with all the revision history.
 
 ***
+
+## Step 2: Parse the Wikipedia pages
+
+This step requires `qsub` command. You need to run this script on cluster. 
+
+
+***
+
+**_Run this command:_**
+
+`${CODE_ROOT}/run/run_stage2.sh ${WORK_DIR}/stage1 ${WORK_DIR}/stage2 ${CODE_ROOT}`
+
+**_Script parameters:_**
+
+1. Step 1 output directory.
+2. Location where the output of this step should be stored.
+3. Location where you have cloned `wiki-error-corpus`
+
+**_Output:_**
+
+This step parses each XML file produced from Step 1. This step essentially removes any markup present in the main text content.
+
+*** 

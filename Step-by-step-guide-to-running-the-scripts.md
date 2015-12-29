@@ -14,6 +14,10 @@
 
 Wikipedia dumps are available here: [https://dumps.wikimedia.org/](https://dumps.wikimedia.org/). You can download the individual language dumps from here: [https://dumps.wikimedia.org/backup-index.html](https://dumps.wikimedia.org/backup-index.html).
 
+When downloading the XML dump, please download the dump under the section **All pages with complete edit history.**
+
 ## Step 1: Divide the large XML dump into single page XML files
 
-`XML_FILE_PATH` - 
+* `XML_FILE_PATH` - Refers to the absolute path to the _uncompressed XML file_. 
+* `WORK_DIR` - The directory under which you will be storing the temporary files. 
+* `CODE_ROOT` - Location where you have cloned `wiki-error-corpus`.

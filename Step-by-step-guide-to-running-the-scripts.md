@@ -68,7 +68,7 @@ This step requires `qsub` command. You need to run this script on cluster.
 
 **_Output:_**
 
-This step parses each XML file produced from Step 1. This step essentially removes any markup present in the main text content. The XML structure of the Wikipedia page is kept intact. The output of this step is stored in the location `${WORK_DIR}/stage2`.
+This step parses each XML file produced from Step 1. **This step essentially removes any markup present in the main text content. The XML structure of the Wikipedia page is kept intact.** The output of this step is stored in the location `${WORK_DIR}/stage2`.
 
 *** 
 

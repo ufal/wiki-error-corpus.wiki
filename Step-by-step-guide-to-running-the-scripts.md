@@ -81,4 +81,21 @@ This step removes any HTML tags present in the data. This step is required to ma
 **This step does not fix all the tagging errors. This step makes sure that the XML files are parsed properly with SAX parser in the next step. If the XML file is not parsed in the next step, you may have to identify the error and fix the data in this step.**
 
 
+***
+
+**_Run this command:_**
+
+`${CODE_ROOT}/run/run_stage2a.sh ${WORK_DIR}/stage2 ${WORK_DIR}/stage2a ${CODE_ROOT}`
+
+**_Script parameters:_**
+
+1. Step 2 output directory.
+2. Location (`${WORK_DIR}/stage2a`) where the output of this step should be stored.
+3. Location where you have cloned `wiki-error-corpus`.
+
+**_Output:_**
+
+This step fixes some errors in the parsed data. The data is still in XML standard and the following step requires clean XML format to parse the XML data and extract the text Wiki contents from the pages. The output of this step is stored in the location `${WORK_DIR}/stage2a`.
+
+*** 
 

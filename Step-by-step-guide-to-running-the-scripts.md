@@ -72,13 +72,18 @@ This step parses each XML file produced from Step 1. This step essentially remov
 
 *** 
 
+### Errors to be fixed
+
+The underlying Wikipedia parsing script is here: wiki-error-corpus/lib/WikiExtractor.py
+This script essentially removes all markup inside the Wikipedia page content inside the XML tags `<text>...</text>`. Unfortunately, sometimes, this script also removes the surrounding tag </text>, which is problematic for parsing the XML data. The data fixed is in the following step. However, the code has to be somehow fixed. This particular code is part of the Wikipedia Extractor - https://github.com/attardi/wikiextractor 
+
 ## Step 2a: Fix errors in the parsed data
 
 This step requires `qsub` command. You need to run this script on cluster. 
 
 This step removes any HTML tags present in the data. This step is required to make sure that the XML file is well-formed, meaning only XML Wiki tags are present in the Wikipedia page. Any tag that is opened and not closed will result in SAX parsing error in Step 3. Any tag error, i.e., either the tag is opened but not closed and vice versa will not be processed at all in Step 3. 
 
-**This step does not fix all the tagging errors. This step makes sure that the XML files are parsed properly with SAX parser in the next step. If the XML file is not parsed in the next step, you may have to identify the error and fix the data in this step.**
+**This step does not fix all the missing tag errors. This step makes sure that the XML files are parsed properly with SAX parser in the next step. If the XML file is not parsed in the next step, you may have to identify the error and fix the data in this step.**
 
 
 ***
@@ -98,4 +103,3 @@ This step removes any HTML tags present in the data. This step is required to ma
 This step fixes some errors in the parsed data. The data is still in XML standard and the following step requires clean XML format to parse the XML data and extract the text Wiki contents from the pages. The output of this step is stored in the location `${WORK_DIR}/stage2a`.
 
 *** 
-

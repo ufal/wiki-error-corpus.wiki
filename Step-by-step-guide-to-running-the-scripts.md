@@ -126,3 +126,52 @@ This step requires `qsub` command. You need to run this script on cluster.
 The output of this step is stored in the location `${WORK_DIR}/stage3`.
 
 *** 
+
+## Step 4: Extract spelling errors
+
+This step requires `qsub` command. You need to run this script on cluster. 
+
+
+***
+
+**_Run this command:_**
+
+`${CODE_ROOT}/run/run_stage4.sh ${WORK_DIR}/stage3 ${WORK_DIR}/stage4 ${CODE_ROOT} ${LANG} ${MAX_EDIT}`
+
+**_Script parameters:_**
+
+1. Step 3 output directory.
+2. Location (`${WORK_DIR}/stage4`) where the output of this step should be stored.
+3. Location where you have cloned `wiki-error-corpus`.
+4. `LANG` - Language of the Wikipedia content.
+5. `MAX_EDIT` - Maximum edit distance between the correct word and misspelled word. It is recommended to try with values 2 or 3. 
+
+**_Output:_**
+
+The output of this step is stored in the location `${WORK_DIR}/stage4`.
+
+*** 
+
+
+## Step 5: Clean and create easily readable spelling error data.
+
+**_Run this command:_**
+
+`${CODE_ROOT}/run/clean_error_data.sh ${WORK_DIR}/stage4 ${WORK_DIR}/error_corpus`
+
+**_Script parameters:_**
+
+1. Step 4 output directory.
+2. Location (`${WORK_DIR}/error_corpus`) where the output of this step should be stored.
+
+**_Output_**
+
+In the `${WORK_DIR}/error_corpus` directory, you should be able to find the following files.
+
+1. `error_sen.txt` - One sentence per line, some words are misspelled. 
+2. `orig_error_words_sorted_counts.txt` - Each line starts with the frequency of errors, correct word delimited by `\t:\t` with the misspelled word.
+3. `orig_error_words.txt` - Each line starts with the correct word delimited by `\t:\t` with the misspelled word.
+4. `orig_sen.txt` - One sentence per line, all words are correctly spelled. You should compare this against `error_sen.txt`
+
+
+***

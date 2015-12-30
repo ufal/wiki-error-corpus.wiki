@@ -103,3 +103,26 @@ This step removes any HTML tags present in the data. This step is required to ma
 This step fixes some errors in the parsed data. The data is still in XML standard and the following step requires clean XML format to parse the XML data and extract the text Wiki contents from the pages. The output of this step is stored in the location `${WORK_DIR}/stage2a`.
 
 *** 
+
+## Step 3: Parse XML data and extract revisions from each Wikipedia page
+
+This step requires `qsub` command. You need to run this script on cluster. 
+
+
+***
+
+**_Run this command:_**
+
+`${CODE_ROOT}/run/run_stage3.sh ${WORK_DIR}/stage2a ${WORK_DIR}/stage3 ${CODE_ROOT}`
+
+**_Script parameters:_**
+
+1. Step 2a output directory.
+2. Location (`${WORK_DIR}/stage3`) where the output of this step should be stored.
+3. Location where you have cloned `wiki-error-corpus`.
+
+**_Output:_**
+
+The output of this step is stored in the location `${WORK_DIR}/stage3`.
+
+*** 

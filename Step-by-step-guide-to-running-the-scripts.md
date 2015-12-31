@@ -147,6 +147,8 @@ This step requires `qsub` command. You need to run this script on cluster.
 4. `LANG` - Language of the Wikipedia content.
 5. `MAX_EDIT` - Maximum edit distance between the correct word and misspelled word. **It is recommended to try with values 3 or 2.**
 
+`LANG` parameter is required to segment the text and tokenize the sentence according to the language dependent scripts. This segmentation and tokenization is done by `NLTK`. NLTK has a support for `czech, danish, dutch, english, estonian, finnish, french, german, greek, italian, norwegian, poish, portuguese, slovene, spanish, swedish, turkish`. `english` should be able to work decently even if you are running the spelling error extraction scripts on some other languages other than the ones listed earlier. 
+
 **_Output:_**
 
 The output of this step is stored in the location `${WORK_DIR}/stage4`.

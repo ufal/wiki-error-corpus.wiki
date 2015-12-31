@@ -9,6 +9,7 @@
 1. You will require large amounts of disk space.
 2. If the Wiki dump file size is 10GB, then you will require at least 40GB of free space for storing temporary files.
 3. Always supply **absolute path** to scripts that require paths and directories. 
+4. Always run the scripts on powerful machines. 
 
 ## Step 0: Download the XML dump file
 

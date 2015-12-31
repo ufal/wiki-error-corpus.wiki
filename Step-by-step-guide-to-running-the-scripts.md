@@ -39,9 +39,9 @@ There is an English XML dump available at this location:
 
 **_Script parameters:_**
 
-1. XML dump file path
-2. Output directory
-3. Location where you have cloned `wiki-error-corpus`
+1. XML dump file path.
+2. Location (`${WORK_DIR}/stage1`) where the output of this step should be stored.
+3. Location where you have cloned `wiki-error-corpus`.
 
 
 **_Output:_**
@@ -64,7 +64,7 @@ This step requires `qsub` command. You need to run this script on cluster.
 **_Script parameters:_**
 
 1. Step 1 output directory.
-2. Location where the output of this step should be stored.
+2. Location (`${WORK_DIR}/stage2`) where the output of this step should be stored.
 3. Location where you have cloned `wiki-error-corpus`.
 
 **_Output:_**

@@ -145,7 +145,7 @@ This step requires `qsub` command. You need to run this script on cluster.
 2. Location (`${WORK_DIR}/stage4`) where the output of this step should be stored.
 3. Location where you have cloned `wiki-error-corpus`.
 4. `LANG` - Language of the Wikipedia content.
-5. `MAX_EDIT` - Maximum edit distance between the correct word and misspelled word. It is recommended to try with values 2 or 3. 
+5. `MAX_EDIT` - Maximum edit distance between the correct word and misspelled word. **It is recommended to try with values 3 or 2. **
 
 **_Output:_**
 
